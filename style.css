@@ -1,0 +1,870 @@
+/* ==========================================================================
+   SISTEMA DE DISSENY I VARIABLES (THEMING)
+   ========================================================================== */
+:root {
+    /* Colors - Mode Fosc (Per defecte) */
+    --bg-app: hsl(224, 71%, 4%);
+    --card-bg: hsla(224, 71%, 8%, 0.65);
+    --card-border: hsla(224, 71%, 20%, 0.4);
+    --card-glow: hsla(263, 90%, 50%, 0.15);
+    
+    --text-main: hsl(210, 40%, 98%);
+    --text-muted: hsl(215, 20%, 65%);
+    --text-inverse: hsl(224, 71%, 4%);
+    
+    /* Colors d'accent */
+    --color-primary: hsl(263, 90%, 65%); /* Violeta */
+    --color-primary-glow: hsla(263, 90%, 65%, 0.4);
+    
+    /* Operands Específics */
+    --color-opa: hsl(190, 95%, 50%); /* Cian elèctric */
+    --color-opa-glow: hsla(190, 95%, 50%, 0.4);
+    --color-opa-bg: hsla(190, 95%, 50%, 0.1);
+    
+    --color-opb: hsl(320, 100%, 60%); /* Rosa elèctric / Magenta */
+    --color-opb-glow: hsla(320, 100%, 60%, 0.4);
+    --color-opb-bg: hsla(320, 100%, 60%, 0.1);
+    
+    --color-res: hsl(145, 80%, 50%); /* Verd maragda elèctric */
+    --color-res-glow: hsla(145, 80%, 50%, 0.4);
+    --color-res-bg: hsla(145, 80%, 50%, 0.15);
+    
+    /* Estils Glassmorphism */
+    --glass-blur: 16px;
+    --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --shadow-inner: inset 0 2px 4px 0 rgba(255, 255, 255, 0.05);
+    
+    /* Fonts */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Temps de transició */
+    --transition-speed: 0.3s;
+}
+
+/* Variables del Mode Clar */
+body.light-theme {
+    --bg-app: hsl(220, 30%, 94%);
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --card-border: rgba(15, 23, 42, 0.08);
+    --card-glow: hsla(263, 90%, 40%, 0.06);
+    
+    --text-main: hsl(222, 47%, 12%);
+    --text-muted: hsl(215, 16%, 45%);
+    --text-inverse: hsl(210, 40%, 98%);
+    
+    --color-primary: hsl(263, 80%, 55%);
+    --color-primary-glow: hsla(263, 80%, 55%, 0.25);
+    
+    --color-opa: hsl(195, 100%, 40%);
+    --color-opa-glow: hsla(195, 100%, 40%, 0.3);
+    --color-opa-bg: hsla(195, 100%, 40%, 0.08);
+    
+    --color-opb: hsl(325, 90%, 50%);
+    --color-opb-glow: hsla(325, 90%, 50%, 0.3);
+    --color-opb-bg: hsla(325, 90%, 50%, 0.08);
+    
+    --color-res: hsl(150, 85%, 35%);
+    --color-res-glow: hsla(150, 85%, 35%, 0.3);
+    --color-res-bg: hsla(150, 85%, 35%, 0.1);
+    
+    --shadow-premium: 0 8px 32px 0 rgba(15, 23, 42, 0.08);
+    --shadow-inner: inset 0 2px 4px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   RESET I ESTRUCTURA BASE
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* Fons amb formes degradades animades */
+.bg-gradient-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.45;
+    animation: floatShape 20s infinite alternate ease-in-out;
+}
+
+body.light-theme .shape {
+    opacity: 0.25;
+    filter: blur(120px);
+}
+
+.shape-1 {
+    width: 450px;
+    height: 450px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-opb));
+    top: -10%;
+    left: -10%;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, var(--color-opa), var(--color-primary));
+    bottom: -15%;
+    right: -10%;
+    animation-delay: 5s;
+}
+
+.shape-3 {
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(135deg, var(--color-opb), var(--color-res));
+    top: 40%;
+    left: 45%;
+    animation-delay: 10s;
+}
+
+@keyframes floatShape {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        transform: translate(80px, 50px) scale(1.15) rotate(90deg);
+    }
+}
+
+/* ==========================================================================
+   APLICACIÓ I ESTRUCTURA GENERAL
+   ========================================================================== */
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 1;
+}
+
+/* Capçalera */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-opa));
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px var(--color-primary-glow);
+}
+
+.header-logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-logo h1 span {
+    background: linear-gradient(135deg, var(--color-opa), var(--color-opb));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+/* Botó de Tema */
+.theme-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    box-shadow: var(--shadow-premium);
+    backdrop-filter: blur(var(--glass-blur));
+    transition: all var(--transition-speed) ease;
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 15px var(--color-primary-glow);
+}
+
+.theme-btn svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.5s ease;
+}
+
+body.dark-theme .sun-icon { display: block; }
+body.dark-theme .moon-icon { display: none; }
+body.light-theme .sun-icon { display: none; }
+body.light-theme .moon-icon { display: block; }
+
+body:hover .theme-btn:hover svg {
+    transform: rotate(30deg);
+}
+
+/* ==========================================================================
+   MAIN LAYOUT GRID
+   ========================================================================== */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.3fr;
+    gap: 28px;
+    width: 100%;
+}
+
+@media (max-width: 992px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Targeta Base (Glassmorphism) */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow-premium), var(--shadow-inner);
+    backdrop-filter: blur(var(--glass-blur));
+    transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.card:hover {
+    border-color: hsla(263, 90%, 65%, 0.2);
+    box-shadow: var(--shadow-premium), 0 0 30px var(--card-glow);
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   COMPONENTS: LA PANTALLA LCD DIGITAL (Premium Glassmorphism)
+   ========================================================================== */
+.display-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.lcd-screen {
+    background: linear-gradient(145deg, hsl(224, 71%, 2%), hsl(224, 60%, 6%));
+    border: 2px solid hsl(224, 40%, 15%);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: inset 0 4px 30px rgba(0, 0, 0, 0.8), 0 10px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.4s ease;
+}
+
+body.light-theme .lcd-screen {
+    background: linear-gradient(145deg, hsl(224, 25%, 10%), hsl(224, 30%, 16%));
+    border-color: hsl(224, 20%, 25%);
+}
+
+/* Efecte Scanlines Retro per fer la pantalla increïblement retro-digital */
+.lcd-screen::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+}
+
+/* Glow interior */
+.screen-glow {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 30%, hsla(263, 90%, 65%, 0.1), transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Fila de pantalla */
+.lcd-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.row-label {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    color: var(--text-inverse);
+    background: hsl(224, 10%, 80%);
+    padding: 2px 6px;
+    border-radius: 4px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+}
+
+#screen-op-a .row-label {
+    background: var(--color-opa-bg);
+    color: var(--color-opa);
+    border: 1px solid hsla(190, 95%, 50%, 0.3);
+}
+
+#screen-op-b .row-label {
+    background: var(--color-opb-bg);
+    color: var(--color-opb);
+    border: 1px solid hsla(320, 100%, 60%, 0.3);
+}
+
+#screen-result .row-label {
+    background: var(--color-res-bg);
+    color: var(--color-res);
+    border: 1px solid hsla(145, 80%, 50%, 0.3);
+}
+
+.row-values {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.val-bin {
+    font-family: var(--font-mono);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: all 0.2s ease;
+}
+
+#lcd-bin-a {
+    color: var(--color-opa);
+    text-shadow: 0 0 10px var(--color-opa-glow);
+}
+
+#lcd-bin-b {
+    color: var(--color-opb);
+    text-shadow: 0 0 10px var(--color-opb-glow);
+}
+
+#lcd-bin-res {
+    color: var(--color-res);
+    text-shadow: 0 0 12px var(--color-res-glow);
+}
+
+.val-meta {
+    display: flex;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: hsl(220, 20%, 75%);
+}
+
+.val-meta strong {
+    color: white;
+}
+
+/* Operador en pantalla */
+.lcd-operator-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 56px;
+    position: relative;
+    z-index: 3;
+}
+
+.operator-glow {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-shadow: 0 0 10px var(--color-primary-glow);
+    display: inline-block;
+    animation: opPulse 2s infinite alternate;
+}
+
+.operator-name {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: hsl(220, 20%, 75%);
+}
+
+@keyframes opPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Divisor LCD */
+.lcd-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(224, 30%, 25%), transparent);
+    margin: 4px 0;
+    position: relative;
+    z-index: 3;
+}
+
+/* Result Row */
+.result-row {
+    padding-top: 4px;
+}
+
+.val-bin-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Overflow/Carry Badge */
+#overflow-badge {
+    background: hsl(0, 100%, 60%);
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    animation: flashBadge 1s infinite alternate;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    display: inline-block;
+}
+
+.badge-hidden {
+    display: none !important;
+}
+
+@keyframes flashBadge {
+    0% { opacity: 0.4; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* ==========================================================================
+   TAULA PAS A PAS (Step-by-Step Visualization)
+   ========================================================================== */
+.step-visualization {
+    padding: 20px;
+}
+
+.step-visualization h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+.step-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.step-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.step-table th {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.step-table td {
+    padding: 8px 4px;
+    vertical-align: middle;
+}
+
+.step-table .row-title {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: left;
+    color: var(--text-muted);
+    width: 80px;
+}
+
+/* Estils de les files pas a pas */
+#step-row-a {
+    color: var(--color-opa);
+}
+#step-row-b {
+    color: var(--color-opb);
+}
+#step-row-result {
+    color: var(--color-res);
+    font-weight: 700;
+}
+#step-row-op {
+    color: var(--text-main);
+}
+#step-row-op .row-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+#step-row-carry {
+    color: hsl(45, 100%, 55%);
+    font-size: 0.8rem;
+}
+.carry-row-hidden {
+    display: none;
+}
+
+.step-divider-row td {
+    height: 1px;
+    padding: 0;
+    background: var(--card-border);
+}
+
+.row-summary {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: rgba(0,0,0,0.15);
+    border-radius: 4px;
+    min-width: 44px;
+    padding: 2px 6px !important;
+}
+
+#step-row-a .row-summary { color: var(--color-opa); }
+#step-row-b .row-summary { color: var(--color-opb); }
+#step-row-result .row-summary { color: var(--color-res); }
+
+/* Highlight de la columna de bit en passar el ratolí */
+.step-table td:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================================================
+   COMPONENTS: TARGETES D'OPERANDS I BITS INTERACTIUS
+   ========================================================================== */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.val-header {
+    display: flex;
+    gap: 8px;
+}
+
+.badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--card-border);
+    color: var(--text-main);
+    padding: 4px 10px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-inner);
+}
+
+#card-operand-a .badge {
+    border-left: 3px solid var(--color-opa);
+}
+
+#card-operand-b .badge {
+    border-left: 3px solid var(--color-opb);
+}
+
+/* Fila de Bits */
+.bit-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 20px;
+    direction: ltr; /* MSB (esquerra) a LSB (dreta) */
+}
+
+.bit-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.bit-index {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.bit-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+/* Botó del Bit */
+.bit-btn {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--card-border);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-inner);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecte en passar per sobre d'un bit */
+.bit-btn:hover {
+    transform: scale(1.08);
+    border-color: var(--text-muted);
+}
+
+/* Botons de l'Operand A actius (1) */
+[data-operand="a"] .bit-btn.btn-one {
+    background: radial-gradient(circle, var(--color-opa) 0%, hsla(190, 95%, 40%, 0.8) 100%);
+    border-color: var(--color-opa);
+    color: var(--text-inverse);
+    box-shadow: 0 0 15px var(--color-opa-glow);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Botons de l'Operand B actius (1) */
+[data-operand="b"] .bit-btn.btn-one {
+    background: radial-gradient(circle, var(--color-opb) 0%, hsla(320, 100%, 50%, 0.8) 100%);
+    border-color: var(--color-opb);
+    color: var(--text-inverse);
+    box-shadow: 0 0 15px var(--color-opb-glow);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.bit-btn:active {
+    transform: scale(0.95);
+}
+
+/* Botons Ràpids Auxiliars */
+.quick-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.quick-btn {
+    background: var(--card-border);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 8px 4px;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.quick-btn:hover {
+    background: hsla(263, 90%, 65%, 0.1);
+    border-color: hsla(263, 90%, 65%, 0.3);
+    color: var(--text-main);
+}
+
+#card-operand-a .quick-btn:hover {
+    background: var(--color-opa-bg);
+    border-color: hsla(190, 95%, 50%, 0.3);
+}
+
+#card-operand-b .quick-btn:hover {
+    background: var(--color-opb-bg);
+    border-color: hsla(320, 100%, 60%, 0.3);
+}
+
+.quick-btn:active {
+    transform: scale(0.96);
+}
+
+/* ==========================================================================
+   COMPONENTS: SELECTOR D'OPERADOR
+   ========================================================================== */
+.operators-card {
+    padding: 20px 24px;
+}
+
+.operator-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.operator-btn {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 12px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all var(--transition-speed) ease;
+}
+
+.operator-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+    background: hsla(263, 90%, 65%, 0.05);
+}
+
+.op-sym {
+    font-family: var(--font-mono);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: color var(--transition-speed) ease;
+}
+
+.op-desc {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+/* Botó actiu */
+.operator-btn.active {
+    background: linear-gradient(135deg, var(--color-primary), hsl(263, 90%, 55%));
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 20px var(--color-primary-glow);
+    transform: translateY(0);
+}
+
+.operator-btn.active .op-sym,
+.operator-btn.active .op-desc {
+    color: white;
+}
+
+/* ==========================================================================
+   PEU DE PÀGINA
+   ========================================================================== */
+.app-footer {
+    text-align: center;
+    padding: 16px 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--card-border);
+}
+
+/* ==========================================================================
+   RESPONSIVITAT DETALLADA
+   ========================================================================== */
+@media (max-width: 600px) {
+    .app-container {
+        padding: 12px;
+    }
+    
+    .card {
+        padding: 16px;
+        border-radius: 18px;
+    }
+    
+    .lcd-screen {
+        padding: 18px;
+        border-radius: 18px;
+    }
+    
+    .val-bin {
+        font-size: 1.35rem;
+        letter-spacing: 1px;
+    }
+    
+    .bit-btn {
+        font-size: 1rem;
+    }
+    
+    .bit-index {
+        font-size: 0.6rem;
+    }
+    
+    .quick-controls {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

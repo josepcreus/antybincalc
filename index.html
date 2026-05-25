@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora binària interactiva de 8 bits amb operacions de suma, AND, OR i XOR. Disseny premium amb visualització bit a bit.">
+    <title>Calculadora Binària Interactiva de 8 Bits</title>
+    
+    <!-- Google Fonts: Inter per text general, JetBrains Mono per a valors digitals/binaris -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Fons degradat dinàmic i interactiu -->
+    <div class="bg-gradient-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Capçalera principal -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">01</div>
+                <h1>Calculadora Binària <span>8-Bit</span></h1>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Canviar el tema visual">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </header>
+
+        <main class="calculator-grid">
+            
+            <!-- Columna Esquerra: Pantalla LCD Digital (Glassmorphism) -->
+            <section class="display-section" aria-label="Pantalla de la calculadora">
+                <div class="lcd-screen" id="calculator-screen">
+                    <div class="screen-glow"></div>
+                    
+                    <!-- Linia superior Operand A -->
+                    <div class="lcd-row" id="screen-op-a">
+                        <span class="row-label">OP A</span>
+                        <div class="row-values">
+                            <span class="val-bin" id="lcd-bin-a">00000000</span>
+                            <div class="val-meta">
+                                <span class="val-dec">dec: <strong id="lcd-dec-a">0</strong></span>
+                                <span class="val-hex">hex: <strong id="lcd-hex-a">00</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Linia mitja Operand B -->
+                    <div class="lcd-row" id="screen-op-b">
+                        <span class="row-label">OP B</span>
+                        <div class="row-values">
+                            <span class="val-bin" id="lcd-bin-b">00000000</span>
+                            <div class="val-meta">
+                                <span class="val-dec">dec: <strong id="lcd-dec-b">0</strong></span>
+                                <span class="val-hex">hex: <strong id="lcd-hex-b">00</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Operador en pantalla -->
+                    <div class="lcd-operator-row">
+                        <span id="lcd-operator-symbol" class="operator-glow">+</span>
+                        <span class="operator-name" id="lcd-operator-name">SUMA</span>
+                    </div>
+
+                    <!-- Divisor virtual -->
+                    <div class="lcd-divider"></div>
+
+                    <!-- Linia Resultat -->
+                    <div class="lcd-row result-row" id="screen-result">
+                        <span class="row-label">RESULTAT</span>
+                        <div class="row-values">
+                            <div class="val-bin-container">
+                                <span class="val-bin" id="lcd-bin-res">00000000</span>
+                                <span id="overflow-badge" class="badge-hidden" title="Desbordament de 8 bits (Carry Out)">CARRY</span>
+                            </div>
+                            <div class="val-meta">
+                                <span class="val-dec">dec: <strong id="lcd-dec-res">0</strong></span>
+                                <span class="val-hex">hex: <strong id="lcd-hex-res">00</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualització de l'operació matemàtica/lògica pas a pas -->
+                <div class="step-visualization card">
+                    <h3>Visualització Pas a Pas</h3>
+                    <div class="step-table-container">
+                        <table class="step-table" id="bitwise-table">
+                            <thead>
+                                <tr>
+                                    <th>Bit</th>
+                                    <th>7</th>
+                                    <th>6</th>
+                                    <th>5</th>
+                                    <th>4</th>
+                                    <th>3</th>
+                                    <th>2</th>
+                                    <th>1</th>
+                                    <th>0</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="step-row-a">
+                                    <td class="row-title">OP A</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+                                    <td class="row-summary">0</td>
+                                </tr>
+                                <tr id="step-row-op">
+                                    <td class="row-title" id="step-op-label">+</td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                    <td class="row-summary"></td>
+                                </tr>
+                                <tr id="step-row-b">
+                                    <td class="row-title">OP B</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+                                    <td class="row-summary">0</td>
+                                </tr>
+                                <tr id="step-row-carry" class="carry-row-hidden">
+                                    <td class="row-title">CARRY</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+                                    <td class="row-summary"></td>
+                                </tr>
+                                <tr class="step-divider-row"><td colspan="10"></td></tr>
+                                <tr id="step-row-result">
+                                    <td class="row-title">RESULTAT</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+                                    <td class="row-summary">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Columna Dreta: Controls interactius dels valors de bits -->
+            <section class="controls-section" aria-label="Tauler de control de bits">
+                <!-- Panel Operand A -->
+                <div class="operand-card card" id="card-operand-a">
+                    <div class="card-header">
+                        <h2>Operand A</h2>
+                        <div class="val-header">
+                            <span class="badge">Dec: <span id="badge-dec-a">0</span></span>
+                            <span class="badge">Hex: <span id="badge-hex-a">00</span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Fila de bits interactius (MSB a LSB) -->
+                    <div class="bit-row" data-operand="a">
+                        <div class="bit-container" data-bit="7">
+                            <span class="bit-index">128</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 7 de l'Operand A" id="bit-a-7">0</button>
+                            <span class="bit-label">b<sub>7</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="6">
+                            <span class="bit-index">64</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 6 de l'Operand A" id="bit-a-6">0</button>
+                            <span class="bit-label">b<sub>6</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="5">
+                            <span class="bit-index">32</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 5 de l'Operand A" id="bit-a-5">0</button>
+                            <span class="bit-label">b<sub>5</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="4">
+                            <span class="bit-index">16</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 4 de l'Operand A" id="bit-a-4">0</button>
+                            <span class="bit-label">b<sub>4</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="3">
+                            <span class="bit-index">8</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 3 de l'Operand A" id="bit-a-3">0</button>
+                            <span class="bit-label">b<sub>3</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="2">
+                            <span class="bit-index">4</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 2 de l'Operand A" id="bit-a-2">0</button>
+                            <span class="bit-label">b<sub>2</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="1">
+                            <span class="bit-index">2</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 1 de l'Operand A" id="bit-a-1">0</button>
+                            <span class="bit-label">b<sub>1</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="0">
+                            <span class="bit-index">1</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 0 de l'Operand A" id="bit-a-0">0</button>
+                            <span class="bit-label">b<sub>0</sub></span>
+                        </div>
+                    </div>
+
+                    <!-- Botons ràpids per al control de bits -->
+                    <div class="quick-controls">
+                        <button class="quick-btn" data-action="zero" data-operand="a">Neteja</button>
+                        <button class="quick-btn" data-action="one" data-operand="a">Omple</button>
+                        <button class="quick-btn" data-action="invert" data-operand="a">Inverteix</button>
+                        <button class="quick-btn" data-action="random" data-operand="a">Atzar</button>
+                    </div>
+                </div>
+
+                <!-- Panel Operand B -->
+                <div class="operand-card card" id="card-operand-b">
+                    <div class="card-header">
+                        <h2>Operand B</h2>
+                        <div class="val-header">
+                            <span class="badge">Dec: <span id="badge-dec-b">0</span></span>
+                            <span class="badge">Hex: <span id="badge-hex-b">00</span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Fila de bits interactius (MSB a LSB) -->
+                    <div class="bit-row" data-operand="b">
+                        <div class="bit-container" data-bit="7">
+                            <span class="bit-index">128</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 7 de l'Operand B" id="bit-b-7">0</button>
+                            <span class="bit-label">b<sub>7</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="6">
+                            <span class="bit-index">64</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 6 de l'Operand B" id="bit-b-6">0</button>
+                            <span class="bit-label">b<sub>6</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="5">
+                            <span class="bit-index">32</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 5 de l'Operand B" id="bit-b-5">0</button>
+                            <span class="bit-label">b<sub>5</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="4">
+                            <span class="bit-index">16</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 4 de l'Operand B" id="bit-b-4">0</button>
+                            <span class="bit-label">b<sub>4</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="3">
+                            <span class="bit-index">8</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 3 de l'Operand B" id="bit-b-3">0</button>
+                            <span class="bit-label">b<sub>3</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="2">
+                            <span class="bit-index">4</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 2 de l'Operand B" id="bit-b-2">0</button>
+                            <span class="bit-label">b<sub>2</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="1">
+                            <span class="bit-index">2</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 1 de l'Operand B" id="bit-b-1">0</button>
+                            <span class="bit-label">b<sub>1</sub></span>
+                        </div>
+                        <div class="bit-container" data-bit="0">
+                            <span class="bit-index">1</span>
+                            <button class="bit-btn btn-zero" aria-label="Toggle bit 0 de l'Operand B" id="bit-b-0">0</button>
+                            <span class="bit-label">b<sub>0</sub></span>
+                        </div>
+                    </div>
+
+                    <!-- Botons ràpids per al control de bits -->
+                    <div class="quick-controls">
+                        <button class="quick-btn" data-action="zero" data-operand="b">Neteja</button>
+                        <button class="quick-btn" data-action="one" data-operand="b">Omple</button>
+                        <button class="quick-btn" data-action="invert" data-operand="b">Inverteix</button>
+                        <button class="quick-btn" data-action="random" data-operand="b">Atzar</button>
+                    </div>
+                </div>
+
+                <!-- Panell de Selecció d'Operador -->
+                <div class="operators-card card">
+                    <h2>Operador</h2>
+                    <div class="operator-selector-grid">
+                        <button class="operator-btn active" data-op="sum" id="op-sum">
+                            <span class="op-sym">+</span>
+                            <span class="op-desc">SUMA</span>
+                        </button>
+                        <button class="operator-btn" data-op="and" id="op-and">
+                            <span class="op-sym">&amp;</span>
+                            <span class="op-desc">AND</span>
+                        </button>
+                        <button class="operator-btn" data-op="or" id="op-or">
+                            <span class="op-sym">|</span>
+                            <span class="op-desc">OR</span>
+                        </button>
+                        <button class="operator-btn" data-op="xor" id="op-xor">
+                            <span class="op-sym">^</span>
+                            <span class="op-desc">XOR</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>Creat amb ❤️ per a una experiència educativa i interactiva de 8 bits.</p>
+        </footer>
+    </div>
+
+    <!-- Script principal de l'aplicació -->
+    <script src="app.js"></script>
+</body>
+</html>
